@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taza Hotel Footer</title>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Import Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@400;500&display=swap');
+
+        body {
+            background-color: #f0f0f0; /* Page background */
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            --brand-color: #b1926f;
+            --dark-text: #2c2c2c;
+            --light-text: #555;
+        }
+
+        /* --- Image Gallery Section --- */
+        .image-gallery-section {
+            /* This margin creates the gap between the gallery and the footer */
+            margin-bottom: 60px;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            background-color: #212121;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+        
+        /* Overlay and Icon Styling */
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.4);
+            opacity: 0; /* Hidden by default */
+            transition: opacity 0.4s ease;
+            pointer-events: none; /* Allows hover to pass through to image */
+        }
+        .gallery-overlay i {
+            font-size: 32px;
+            color: white;
+            padding: 15px;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+
+        /* Hover effect for ALL items */
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(0.8);
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1; /* Show overlay on hover */
+        }
+        
+
+        /* --- Main Footer --- */
+        .site-footer {
+            background-color: var(--brand-color);
+            color: var(--dark-text);
+            padding: 80px 40px 40px;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1.2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-column {
+            padding: 0 20px;
+            position: relative;
+        }
+        .footer-column:not(:first-child)::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 70%;
+            width: 1px;
+            background-color: rgba(44, 44, 44, 0.2);
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .footer-logo i { font-size: 36px; }
+        .footer-logo .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 500;
+        }
+        .footer-about p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #212121;
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            margin-right: 5px;
+            transition: background-color 0.3s;
+        }
+        .social-links a:hover { background-color: #444; }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 500;
+            margin: 0 0 25px 0;
+        }
+
+        .footer-list { list-style: none; padding: 0; margin: 0; }
+        .footer-list li { margin-bottom: 15px; }
+        .footer-list a, .footer-list span {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: color 0.3s;
+        }
+        .footer-list a:hover { color: #fff; }
+
+        .newsletter-form p { font-size: 15px; line-height: 1.7; }
+        .newsletter-input-group { display: flex; margin: 20px 0; }
+        .newsletter-input-group input {
+            flex-grow: 1;
+            border: 1px solid rgba(44, 44, 44, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            outline: none;
+        }
+        .newsletter-input-group input::placeholder { color: var(--light-text); }
+        .newsletter-input-group button {
+            border: none;
+            background-color: #212121;
+            color: white;
+            width: 50px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .privacy-policy {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--light-text);
+        }
+        .privacy-policy a { color: var(--dark-text); text-decoration: underline; }
+
+        .back-to-top {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(44, 44, 44, 0.3);
+            color: var(--dark-text);
+            text-align: center;
+            line-height: 50px;
+            font-size: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .back-to-top:hover {
+            background-color: #212121;
+            color: white;
+            border-color: #212121;
+        }
+
+        @media (max-width: 1200px) { .footer-grid { grid-template-columns: 1fr 1fr 1fr; } }
+        @media (max-width: 992px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .footer-column:nth-child(3)::before { display: none; }
+        }
+        @media (max-width: 768px) {
+            .image-gallery { grid-template-columns: repeat(3, 1fr); }
+            .gallery-item { height: 200px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-column { padding: 0; }
+            .footer-column::before { display: none !important; }
+            .back-to-top { bottom: 20px; right: 20px; }
+        }
+        @media (max-width: 480px) { .image-gallery { grid-template-columns: repeat(2, 1fr); } }
+
+    </style>
+</head>
+<body>
+
+    <!-- This section creates the gap -->
+    <section class="image-gallery-section">
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/3T90G6M.jpg" alt="Spa massage">
+                <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/k9dM8VZ.jpg" alt="Hotel bedroom">
+                <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/xQY1j7c.jpg" alt="Fine dining">
+                <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/gImH3gL.jpg" alt="Cozy bedroom">
+                <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/p51gC5a.jpg" alt="Living room">
+                <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/2s36p7d.jpg" alt="Restaurant table">
+                <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <!-- Column 1: About -->
+            <div class="footer-column footer-about">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-hotel"></i>
+                    <span class="logo-text">TaZa</span>
+                </div>
+                <p>Aliquet ullamcorper consequat aptent faucibus, iaculis odio. Ut felis at class viverra diam ultrices ut tellu penatibus.</p>
+                <div class="social-links">
+                    <a href="#">FB</a>
+                    <a href="#">IN</a>
+                    <a href="#">TW</a>
+                    <a href="#">YT</a>
+                </div>
+            </div>
+
+            <!-- Column 2: Contact Us -->
+            <div class="footer-column">
+                <h4 class="footer-title">Contact Us</h4>
+                <ul class="footer-list">
+                    <li><span><i class="fa-solid fa-location-dot"></i>No: 58 A, East Madison Street, Baltimore, MD, USA 4508</span></li>
+                    <li><a href="tel:+00123456789"><i class="fa-solid fa-phone"></i>+00 123 456 789</a></li>
+                    <li><a href="mailto:support@example.com"><i class="fa-solid fa-envelope"></i>support@example.com</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Information -->
+            <div class="footer-column">
+                <h4 class="footer-title">Information</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Rooms</a></li>
+                    <li><a href="#">Latest News</a></li>
+                    <li><a href="#">Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Support -->
+            <div class="footer-column">
+                <h4 class="footer-title">Support</h4>
+                <ul class="footer-list">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Help</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 5: Newsletter -->
+            <div class="footer-column">
+                <h4 class="footer-title">Our Newsletter</h4>
+                <form class="newsletter-form">
+                    <p>Parturient vel per id venenatis venenatis litora. Conubia mauris leo metus eros tincidunt.</p>
+                    <div class="newsletter-input-group">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                    <div class="privacy-policy">
+                        <input type="checkbox" id="privacy" name="privacy">
+                        <label for="privacy">Your email is safe with us, we don't spam. <a href="#">privacy policy</a>.</label>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <a href="#" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
+    </footer>
+
+</body>
+</html>
